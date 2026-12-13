@@ -12,7 +12,7 @@ import {
 
 import "./App.css";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
 
 const getValue = (object, keys, fallback = 0) => {
   for (const key of keys) {
