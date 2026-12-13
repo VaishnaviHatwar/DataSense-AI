@@ -1,8 +1,30 @@
 
-from sqlalchemy import Column, Integer, String, Float, DateTime, JSON
+from sqlalchemy import (
+    Column,
+    Integer,
+    String,
+    Float,
+    DateTime,
+    JSON,
+    ForeignKey,
+)
 from datetime import datetime, timezone
 
 from database import Base
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    email = Column(String, unique=True, index=True, nullable=False)
+    hashed_password = Column(String, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
 
 
 class AnalysisHistory(Base):
@@ -10,6 +32,15 @@ class AnalysisHistory(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     filename = Column(String, nullable=False)
+
+    # Associate each analysis with its account.
+    # Nullable to preserve existing database records.
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True,
+        index=True
+    )
 
     total_rows = Column(Integer, nullable=False)
     total_columns = Column(Integer, nullable=False)
